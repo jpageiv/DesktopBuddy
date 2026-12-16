@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'" />
+  <title>Claude Task Buddy</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="buddy" class="idle">
+    <div id="bubble" class="bubble" hidden></div>
+
+    <!-- "flip" turns the robot to face left or right -->
+    <div class="flip">
+      <svg class="robot" viewBox="0 0 100 120" width="90" height="108" aria-label="Robot buddy">
+        <g class="body-group">
+          <!-- antenna -->
+          <line x1="50" y1="14" x2="50" y2="26" class="antenna-stem" />
+          <circle cx="50" cy="11" r="5" class="antenna-bulb" />
+
+          <!-- arms (behind the body) -->
+          <g class="arm arm-back"><rect x="16" y="52" width="9" height="26" rx="4.5" /></g>
+          <g class="arm arm-front"><rect x="75" y="52" width="9" height="26" rx="4.5" /></g>
+
+          <!-- head -->
+          <rect x="24" y="24" width="52" height="38" rx="12" class="head" />
+          <rect x="31" y="31" width="38" height="24" rx="7" class="face" />
+          <g class="eyes">
+            <rect x="39" y="37" width="7" height="11" rx="3.5" class="eye" />
+            <rect x="54" y="37" width="7" height="11" rx="3.5" class="eye" />
+          </g>
+
+          <!-- torso -->
+          <rect x="28" y="60" width="44" height="30" rx="9" class="torso" />
+          <circle cx="50" cy="74" r="5" class="chest-light" />
+        </g>
+
+        <!-- legs -->
+        <g class="leg leg-left"><rect x="36" y="88" width="10" height="20" rx="4" /><rect x="33" y="104" width="15" height="7" rx="3.5" class="foot" /></g>
+        <g class="leg leg-right"><rect x="54" y="88" width="10" height="20" rx="4" /><rect x="52" y="104" width="15" height="7" rx="3.5" class="foot" /></g>
+      </svg>
+    </div>
+  </div>
+
+  <script src="robot.js"></script>
+</body>
+</html>

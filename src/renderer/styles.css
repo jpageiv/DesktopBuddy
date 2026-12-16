@@ -1,0 +1,123 @@
+/* The page is see-through; only the robot and its bubble are drawn. */
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  user-select: none;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+#buddy {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 90px;
+  height: 108px;
+  will-change: transform;
+  cursor: pointer;
+}
+
+.flip { width: 100%; height: 100%; }
+#buddy.face-left .flip { transform: scaleX(-1); }
+
+.robot { display: block; overflow: visible; }
+
+/* ---------- colors ---------- */
+.head, .torso       { fill: #e8833a; stroke: #7a3c12; stroke-width: 2.5; }
+.face               { fill: #23262e; }
+.eye                { fill: #8ff5ff; transform-box: fill-box; transform-origin: center; }
+.arm rect, .leg rect{ fill: #c9682a; stroke: #7a3c12; stroke-width: 2.5; }
+.leg .foot          { fill: #5a2d10; }
+.antenna-stem       { stroke: #7a3c12; stroke-width: 3; stroke-linecap: round; }
+.antenna-bulb       { fill: #ffd54a; stroke: #7a3c12; stroke-width: 2; }
+.chest-light        { fill: #ffd54a; }
+
+/* pivot points for swinging parts */
+.arm, .leg, .body-group, .antenna-bulb { transform-box: fill-box; }
+.arm  { transform-origin: 50% 8%; }
+.leg  { transform-origin: 50% 0%; }
+.body-group { transform-origin: 50% 100%; }
+
+/* ---------- idle: gentle bob, blinking, glowing antenna ---------- */
+.idle .body-group  { animation: bob 2.4s ease-in-out infinite; }
+.eye               { animation: blink 4.5s infinite; }
+.antenna-bulb      { animation: glow 2s ease-in-out infinite; }
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(2px); }
+}
+@keyframes blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95%           { transform: scaleY(0.1); }
+}
+@keyframes glow {
+  0%, 100% { fill: #ffd54a; }
+  50%      { fill: #fff3b0; }
+}
+
+/* ---------- walking: swinging legs and arms, bouncy body ---------- */
+.walking .leg-left,  .walking .arm-front { animation: swing 0.5s ease-in-out infinite; }
+.walking .leg-right, .walking .arm-back  { animation: swing 0.5s ease-in-out infinite reverse; }
+.walking .body-group { animation: step-bounce 0.25s ease-in-out infinite alternate; }
+
+@keyframes swing {
+  0%, 100% { transform: rotate(22deg); }
+  50%      { transform: rotate(-22deg); }
+}
+@keyframes step-bounce {
+  from { transform: translateY(0) rotate(-1.5deg); }
+  to   { transform: translateY(-3px) rotate(1.5deg); }
+}
+
+/* ---------- excited: little hop while talking ---------- */
+.talking .body-group { animation: hop 0.6s ease-out 2; }
+.talking .chest-light { fill: #8ff5ff; }
+@keyframes hop {
+  0%, 100% { transform: translateY(0); }
+  40%      { transform: translateY(-8px); }
+}
+
+/* ---------- paused: dim eyes, standing still (alerts still animate) ---------- */
+.paused.idle .body-group { animation: none; }
+.paused.idle .eye { fill: #4a7a80; animation: none; transform: scaleY(0.35); }
+
+/* ---------- speech bubble ---------- */
+.bubble {
+  position: absolute;
+  bottom: 118px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 260px;
+  padding: 10px 14px;
+  background: #ffffff;
+  color: #1d1f24;
+  border: 2px solid #23262e;
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.35;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  animation: pop-in 0.25s ease-out;
+}
+.bubble::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -10px;
+  transform: translateX(-50%) rotate(45deg);
+  width: 14px;
+  height: 14px;
+  background: #ffffff;
+  border-right: 2px solid #23262e;
+  border-bottom: 2px solid #23262e;
+}
+.bubble .title { font-weight: 600; display: block; }
+.bubble[hidden] { display: none; }
+
+@keyframes pop-in {
+  from { opacity: 0; transform: translateX(-50%) scale(0.8); }
+  to   { opacity: 1; transform: translateX(-50%) scale(1); }
+}
